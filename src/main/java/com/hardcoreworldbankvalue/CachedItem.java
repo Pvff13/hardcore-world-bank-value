@@ -1,4 +1,4 @@
-package spudjb.bankvalue;
+package com.hardcoreworldbankvalue;
 
 import lombok.Value;
 

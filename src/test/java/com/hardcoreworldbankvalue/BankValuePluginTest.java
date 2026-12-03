@@ -1,4 +1,4 @@
-package spudjb.bankvalue;
+package com.hardcoreworldbankvalue;
 
 import net.runelite.client.RuneLite;
 import net.runelite.client.externalplugins.ExternalPluginManager;

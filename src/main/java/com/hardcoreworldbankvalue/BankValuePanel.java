@@ -22,7 +22,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package spudjb.bankvalue;
+package com.hardcoreworldbankvalue;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -32,11 +32,14 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.DynamicGridLayout;
+import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.PluginPanel;
 
 @Slf4j
@@ -45,6 +48,7 @@ class BankValuePanel extends PluginPanel
 	private static final Color ODD_ROW = new Color(44, 44, 44);
 
 	private final JPanel listContainer = new JPanel();
+	private final JLabel statusLabel = new JLabel();
 
 	private BankValueTableHeader countHeader;
 	private BankValueTableHeader valueHeader;
@@ -67,8 +71,19 @@ class BankValuePanel extends PluginPanel
 
 		listContainer.setLayout(new GridLayout(0, 1));
 
+		statusLabel.setFont(FontManager.getRunescapeSmallFont());
+		statusLabel.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
+		statusLabel.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
+
+		add(statusLabel);
 		add(headerContainer);
 		add(listContainer);
+	}
+
+	void setStatus(String text)
+	{
+		// html so long lines wrap inside the sidebar
+		statusLabel.setText("<html>" + text + "</html>");
 	}
 
 	void updateList()
