@@ -40,6 +40,7 @@ class HcPriceSource
 	static final String SERVER_PROPERTY = "hardcoreworldtoolkit.server";
 	/** The id the server files every Hardcore World under. */
 	private static final int HARDCORE_ECONOMY = 9000;
+	private static final String USER_AGENT = "RuneLite Hardcore World Bank Value plugin (https://github.com/Pvff13/hardcore-world-bank-value)";
 	/** The server refuses more than 100 ids per request ("too many ids") */
 	private static final int IDS_PER_REQUEST = 100;
 
@@ -127,7 +128,7 @@ class HcPriceSource
 				.addQueryParameter("include", "trust,fill")
 				.addQueryParameter("ids", chunk.stream().map(String::valueOf).collect(Collectors.joining(",")))
 				.build();
-			http.newCall(new Request.Builder().url(url).get().build()).enqueue(new Callback()
+			http.newCall(new Request.Builder().url(url).header("User-Agent", USER_AGENT).get().build()).enqueue(new Callback()
 			{
 				@Override
 				public void onFailure(Call call, IOException e)
